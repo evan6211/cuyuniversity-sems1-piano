@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIANO BRO</title>
+    <style>
+        *,
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            height: 100vh;
+            width: 100%;
+            background-color: #222222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+
+        }
+
+        h1{
+            text-align: center;
+            padding: 20px;
+        }
+
+        .content{
+            background-color:rgb(18, 14, 45);
+            width:90%;
+            height:80%;
+            display:flex; 
+            justify-content: center;
+            flex-direction: row;
+            flex-wrap: wrap;
+            border-radius:10px;
+        }
+
+        button {
+            background-color: azure;
+            width:15.3%;
+            height: 20%;
+            cursor: pointer;
+            margin:15px;
+            padding:auto;
+
+        }
+
+        button:hover{
+            background-color: darkgray;
+            transition: .3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>PIANO YOKK</h1>
+        <div class="content">
+            <div id="note"></div>
+        </div>
+    </div>
+
+
+    <script>
+        const chords = ["do", "re", "mi", "fa", "sol", "la", "si", "a6", "b6", "c6", "d6", "e6", "f6", "g6"]
+        const note = document.getElementById("note")
+
+        chords.forEach(chord => {
+            const button = document.createElement("button");
+            button.textContent = chord;
+            note.appendChild(button);
+
+            button.addEventListener('click', () => {
+                const sound = new Audio(`./assets/audio/${chord}.mp3`);
+                sound.play();
+            })
+        })
+    </script>
+</body>
+
+</html>
